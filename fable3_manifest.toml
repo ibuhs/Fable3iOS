@@ -1,0 +1,34 @@
+template_dir = "templates"
+
+[project]
+name = "fable3"
+sdk_version = "0.13.1"
+game_root = "input"
+
+[entrypoint]
+file_path = "input/default.xex"
+out_directory_path = "generated/default"
+setjmp_address = 0x83140BE0
+longjmp_address = 0x82E31DA0
+
+# The texture decompressor (sub_82D6E9C8) writes thirteen pixel formats and compares the bound a long
+# way before this jump, so code generation took only three entries. The first texture in format 12 (DXT5
+# with its own alpha) ended the app after the logos.
+[[entrypoint.switch_tables]]
+address = 0x82D6ECE0
+register = 18
+labels = [0x82D6ED18, 0x82D6ED24, 0x82D6ED24, 0x82D6ED3C, 0x82D6F01C, 0x82D6F01C, 0x82D6F01C, 0x82D6F01C, 0x82D6F01C, 0x82D6F01C, 0x82D6F01C, 0x82D6F01C, 0x82D6ED18]
+
+# The drawing thread takes the renderer's lock again as soon as it has let it go (game_fixes.cpp).
+[[entrypoint.midasm_hook]]
+address = 0x822E1D90
+name = "Fable3TakeRendererLock"
+registers = ["r3"]
+
+[[entrypoint.midasm_hook]]
+address = 0x822E1E10
+name = "Fable3TakeRendererLock"
+registers = ["r3"]
+
+[vector_math]
+vexptefp = "exact"

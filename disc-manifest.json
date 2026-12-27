@@ -1,0 +1,13 @@
+{
+  "title": "Fable III",
+  "title_id": "4D5308D6",
+  "version": "0.0.0.3",
+  "discs": {
+    "1": {
+      "media_id": "D99E18E7",
+      "executables": {
+        "default.xex": "fc725386570788ee08b72a3bff06cf8227c17922e322fe45860348dda31ddd54"
+      }
+    }
+  }
+}
